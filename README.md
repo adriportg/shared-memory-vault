@@ -35,9 +35,17 @@ This is the skeleton of the system I use every day, with my personal data remove
 
 Everything is free: local models on a consumer GPU (12 GB), GitHub private repo, Obsidian.
 
-## Does it save tokens?
+## Does it pay off? I measured it
 
-Honestly: **no**. Measured on my vault, an agent reads about **4-6K tokens** at the start of a chat (rules + profile + project index), and a long project guide can add 20K+. Without the vault you'd type a few lines of context instead. What you gain is **quality and continuity**: answers adapted to you, no repeated explanations, and decisions and lessons that don't get lost between chats and tools.
+I compared the same 5 tasks with no vault, with the full vault, and with **just enough context**, on a local 9B model, counting exact tokens and having a large model score the answers blind.
+
+| | No vault | Full vault | Just enough context |
+|---|---|---|---|
+| Tokens (relative) | 1× | 2-12× | 1.4-4× |
+| Tasks that need your state (project status, last session) | makes things up | best | close to best |
+| Tasks that don't need it | fine | costs more, no better | costs less than full, slightly better |
+
+**More context is not better context.** Give the model the state and preferences it can't know, not everything you have, and measure it. That is why `AGENTS.md` tells agents to read in layers. Full method, numbers and limitations: [docs/measurement](docs/measurement/README.md).
 
 ## Quick start
 
