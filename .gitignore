@@ -1,0 +1,10 @@
+# Obsidian per-device state
+.obsidian/workspace*.json
+.obsidian/plugins/obsidian-git/data.json
+.trash/
+# Morning routine: local state, secrets and caches
+Agents/Scripts/config_local.json
+Agents/Scripts/routine.log
+Agents/Scripts/.last_run
+Agents/Scripts/.embeddings.json
+__pycache__/

@@ -1,0 +1,14 @@
+{
+  "_comment": "Copy this file to config_local.json (it is git-ignored). Never commit secret calendar links.",
+  "name": "Your name",
+  "language": "English",
+  "calendars": [
+    "https://calendar.google.com/calendar/ical/.../private-.../basic.ics"
+  ],
+  "workday": {
+    "start": "08:00",
+    "end": "22:00"
+  },
+  "profile_copy": "G:\\My Drive\\AI_Profile",
+  "ideas_window": true
+}
