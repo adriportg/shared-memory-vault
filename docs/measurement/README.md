@@ -37,5 +37,26 @@ Tokens are the total over the conversation (every message resends the whole chat
 - **The model is the ceiling:** with any context, the 9B model made technical mistakes. The vault tells it who you are; it doesn't teach it the subject.
 - **A 9B model is not a usable judge:** it scored 0.9-1.8 points higher than the large model, and the first version of the judge penalised true facts because it had not been given the profile.
 
+## Compared with a chat app's built-in memory
+Chat apps like Claude have their own memory, and it is also text placed in the context. I measured it against the vault with the same tokenizer (the local model's), using the built-in memory of one of my Claude Projects (12 short memory files): an index loaded with every message, and files opened only when relevant.
+
+| What is loaded | Tokens |
+|---|---|
+| Built-in memory: index (every message) | 1,103 |
+| Vault, just enough: shared rules + profile | 2,172 |
+| Built-in memory: all files (if all were read) | 4,476 |
+| Vault, full: `AGENTS.md` + profile | 4,562 |
+| One long project guide, loaded whole | 26,099 |
+
+![Vault versus built-in memory](vault_vs_builtin_memory.png)
+
+- **Full against full, it's a tie** (4,476 vs 4,562): both hold roughly the same "who I am and what I'm doing".
+- **At the start, the built-in memory loads about half of the just-enough vault**, because it only carries an index and opens files on demand. The vault also carries behaviour rules and how I learn.
+- **Both use the same idea: load only what's relevant.** What blows up the cost is loading long documents whole: one project guide weighs as much as six full built-in memories.
+- Fun detail: the index takes 1,103 tokens for 12 lines, because each line carries a long path with an id, and ids tokenize badly.
+- Limits: Qwen's tokenizer, not Claude's, and it counts the memory's content, not the app's instructions for managing it.
+
 ## Limitations
+**No real chat starts empty.** Condition A had a one-line system prompt. A chat in any AI app always carries the product's instructions, tool definitions and, if enabled, its built-in memory, which is also text placed in the context, just like the vault. On top of that fixed load, a just-enough vault adds relatively little; what is expensive is loading long notes in full.
+
 One user, 5 tasks, 3 repetitions (half-point differences may be noise), fixed follow-up messages (in a real chat without the vault you would correct and re-explain more), one external judge, and a small local model: a large chat model probably uses context better and gets less distracted by long instructions.
