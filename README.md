@@ -47,6 +47,8 @@ I compared the same 5 tasks with no vault, with the full vault, and with **just 
 
 **And compared with a chat app's built-in memory?** A just-enough vault costs about the same: Claude's own memory of one of my projects was a 1,100-token index, or 4,500 tokens if every memory file were read; the vault, 2,200 lean or 4,600 full. The real cost is loading long notes whole (one project guide: 26,000).
 
+![Vault versus built-in memory, in tokens](docs/measurement/vault_vs_builtin_memory.png)
+
 **More context is not better context.** Give the model the state and preferences it can't know, not everything you have, and measure it. That is why `AGENTS.md` tells agents to read in layers. Full method, numbers and limitations: [docs/measurement](docs/measurement/README.md).
 
 ## Quick start
