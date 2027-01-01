@@ -18,6 +18,8 @@ This is the skeleton of the system I use every day, with my personal data remove
 
 ## How it works
 
+![How the pieces fit together](docs/architecture.png)
+
 ```
           ┌──────────────── Obsidian vault (Markdown + git) ────────────────┐
           │  AGENTS.md · Memory/ (profile, decisions) · Projects/ · Inbox/  │
