@@ -20,17 +20,6 @@ This is the skeleton of the system I use every day, with my personal data remove
 
 ![How the pieces fit together](docs/architecture.png)
 
-```
-          ┌──────────────── Obsidian vault (Markdown + git) ────────────────┐
-          │  AGENTS.md · Memory/ (profile, decisions) · Projects/ · Inbox/  │
-          └──────▲──────────────────▲──────────────────────▲────────────────┘
-                 │ read/write       │ compact profile      │ pull · commit · push
-          Claude Projects /    Gemini skill            Morning routine (Python)
-          Claude Code          (via Google Drive)      + local model (Ollama)
-                                     ▲
-                    iPhone Shortcut ─┘ ideas → GitHub API → Inbox/
-```
-
 - **Chat agents** (Claude Projects, Claude Code) read `AGENTS.md` and the profile at the start, work in their project's folder and leave a session summary.
 - **A morning routine** (a Python *workflow*, not an agent: the script decides the steps, a local model only writes text) builds a daily journal: yesterday's review from git diffs, calendar-aware focus tasks, upcoming deadlines, habits and a vault audit. It also archives old notes, writes weekly/monthly/yearly summaries, and screens new ideas with a second opinion and related notes found by **embeddings**.
 - **Ideas from the phone:** discuss an idea with a Gemini skill that knows your profile, then one tap saves it to `Inbox/` through the GitHub API ([get the Shortcut](https://www.icloud.com/shortcuts/7011ba6b470e4c3c82bb848467bcdf92); it asks for your repository and token when you add it). You decide in a small window on the PC; the script creates the project or archives it.
